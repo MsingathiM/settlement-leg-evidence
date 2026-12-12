@@ -1,0 +1,54 @@
+{
+  "profile": "sle/0.1",
+  "example": true,
+  "evidenceId": "SLE-EX-SOL-001",
+  "createdAt": "2026-12-12T09:13:20Z",
+  "instruction": {
+    "uetr": "d1b2c3d4-e5f6-4789-ab12-3456789abcde",
+    "endToEndId": "EX-SOL-100",
+    "messageId": "EX-SOL-MSG-001",
+    "messageType": "pacs.008.001.08"
+  },
+  "leg": { "sequence": 1, "role": "IBST" },
+  "instrument": {
+    "type": "STBC",
+    "issuer": { "name": "Circle" }
+  },
+  "ledger": {
+    "chainId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+    "name": "Solana mainnet"
+  },
+  "asset": {
+    "tokenId": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp/token:EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+    "symbol": "USDC",
+    "referenceCurrency": "USD",
+    "decimals": 6
+  },
+  "ledgerTransaction": {
+    "id": "24MZV9wfAJDcDWtFkZ381yGTLX8yxYRFUQbFXuPACS76aijRtH62AMJDzVg5uiMGRHR2G3omyy5mUY12Ax3Ps5bN",
+    "type": "TXHS",
+    "blockNumber": 480550594
+  },
+  "sender": { "address": "FNAY5TNu6m4paLwBeVbTyJTAb23vVWp5Kg9d4dPJnZfL" },
+  "receiver": { "address": "GachaNgyXTU3zFogQ8Z5jR2BLXs8215X2AtEH18VxJq3" },
+  "amount": { "value": "100.00", "currency": "USD" },
+  "tokenQuantity": "100",
+  "valueDate": "2026-12-12",
+  "settlementDateTime": "2026-12-12T09:12:50Z",
+  "finality": {
+    "status": "FINL",
+    "basis": ["DTRM"],
+    "asserter": {
+      "name": "Example Bank NV",
+      "lei": "EXAMPLEBANK000000014",
+      "bic": "EXMPNL2AXXX"
+    },
+    "finalityDateTime": "2026-12-12T09:13:20Z"
+  },
+  "referenceBinding": { "method": "OFFL" },
+  "evidenceSource": {
+    "type": "NODE",
+    "provider": "https://api.mainnet-beta.solana.com",
+    "retrievedAt": "2026-12-12T09:13:20Z"
+  }
+}
