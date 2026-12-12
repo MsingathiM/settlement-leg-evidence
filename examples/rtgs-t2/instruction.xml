@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE. Fictional T2 settlement instruction. Not a production message. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>EX-T2-MSG-001</MsgId>
+      <CreDtTm>2026-12-11T10:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <SttlmInf>
+        <SttlmMtd>CLRG</SttlmMtd>
+        <ClrSys><Cd>TGT</Cd></ClrSys>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <EndToEndId>EX-T2-250000</EndToEndId>
+        <UETR>a1b2c3d4-e5f6-4789-a012-3456789abcde</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="EUR">250000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-12-11</IntrBkSttlmDt>
+      <ChrgBr>SHAR</ChrgBr>
+      <Dbtr><Nm>Example Debtor</Nm></Dbtr>
+      <DbtrAgt><FinInstnId><BICFI>EXMPNL2AXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtrAgt><FinInstnId><BICFI>EXMPDEFFXXX</BICFI></FinInstnId></CdtrAgt>
+      <Cdtr><Nm>Example Creditor</Nm></Cdtr>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>

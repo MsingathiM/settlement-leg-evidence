@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE. Fictional pacs.002. Finality is claimed on the basis of a designated
+  system (LGDS), and the asserter is named. TxSts ACSC is present and is NOT
+  treated as that basis. Not a production message.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.10">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>EX-T2-STS-001</MsgId>
+      <CreDtTm>2026-12-11T10:05:00Z</CreDtTm>
+    </GrpHdr>
+    <TxInfAndSts>
+      <OrgnlGrpInf>
+        <OrgnlMsgId>EX-T2-MSG-001</OrgnlMsgId>
+        <OrgnlMsgNmId>pacs.008.001.08</OrgnlMsgNmId>
+      </OrgnlGrpInf>
+      <OrgnlEndToEndId>EX-T2-250000</OrgnlEndToEndId>
+      <OrgnlUETR>a1b2c3d4-e5f6-4789-a012-3456789abcde</OrgnlUETR>
+      <TxSts>ACSC</TxSts>
+      <OrgnlTxRef>
+        <IntrBkSttlmAmt Ccy="EUR">250000.00</IntrBkSttlmAmt>
+        <IntrBkSttlmDt>2026-12-11</IntrBkSttlmDt>
+      </OrgnlTxRef>
+      <SplmtryData>
+        <PlcAndNm>TxInfAndSts</PlcAndNm>
+        <Envlp>
+          <SttlmLegEvdnc>
+            <Prfl>sle/0.1</Prfl>
+            <Exmpl>true</Exmpl>
+            <EvdncId>SLE-EX-RTGS-001</EvdncId>
+            <CreDtTm>2026-12-11T10:05:00Z</CreDtTm>
+            <Instrm><Tp>RTGS</Tp></Instrm>
+            <Ldgr>
+              <ClrSys>TGT</ClrSys>
+              <Nm>T2</Nm>
+            </Ldgr>
+            <Asst><RefCcy>EUR</RefCcy></Asst>
+            <LdgrTx>
+              <Id>T2SIM202612110001</Id>
+              <Tp>SREF</Tp>
+            </LdgrTx>
+            <Amt Ccy="EUR">250000.00</Amt>
+            <ValDt>2026-12-11</ValDt>
+            <SttlmDtTm>2026-12-11T10:04:00Z</SttlmDtTm>
+            <Fnlty>
+              <Sts>FINL</Sts>
+              <Bsis>LGDS</Bsis>
+              <Assrtr>
+                <Nm>Example Bank NV</Nm>
+                <LEI>EXAMPLEBANK000000014</LEI>
+                <BICFI>EXMPNL2AXXX</BICFI>
+              </Assrtr>
+              <FnltyDtTm>2026-12-11T10:04:00Z</FnltyDtTm>
+              <DsgntSys>
+                <Nm>T2</Nm>
+                <Authrty>European Central Bank</Authrty>
+              </DsgntSys>
+            </Fnlty>
+            <RefBdg>
+              <Mtd>LREF</Mtd>
+              <Val>T2SIM202612110001</Val>
+            </RefBdg>
+            <EvdncSrc>
+              <Tp>OPER</Tp>
+              <Prvdr>T2</Prvdr>
+              <RtrvdDtTm>2026-12-11T10:05:00Z</RtrvdDtTm>
+            </EvdncSrc>
+          </SttlmLegEvdnc>
+        </Envlp>
+      </SplmtryData>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>
