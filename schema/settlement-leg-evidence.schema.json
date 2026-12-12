@@ -1,0 +1,175 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/sle/0.1/settlement-leg-evidence.schema.json",
+  "title": "Settlement leg evidence (sle/0.1)",
+  "description": "Draft profile. Not an ISO 20022 message. See SPEC.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "evidenceId", "createdAt", "instruction", "instrument", "ledger", "asset", "ledgerTransaction", "amount", "valueDate", "settlementDateTime", "finality", "evidenceSource"],
+  "properties": {
+    "profile": { "const": "sle/0.1" },
+    "example": { "type": "boolean" },
+    "evidenceId": { "type": "string", "minLength": 1, "maxLength": 35 },
+    "createdAt": { "type": "string" },
+    "instruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "uetr": { "type": "string" },
+        "endToEndId": { "type": "string", "maxLength": 35 },
+        "transactionId": { "type": "string", "maxLength": 35 },
+        "instructionId": { "type": "string", "maxLength": 35 },
+        "messageId": { "type": "string", "maxLength": 35 },
+        "messageType": { "type": "string" }
+      }
+    },
+    "leg": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "role": { "type": "string" }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["RTGS", "CBTK", "TDEP", "STBC", "COBM", "OTHR"] },
+        "issuer": { "$ref": "#/$defs/party" },
+        "regulatoryClassification": { "type": "string" }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chainId": { "type": "string" },
+        "dli": { "type": "string" },
+        "clearingSystem": { "type": "string" },
+        "proprietary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": { "type": "string", "maxLength": 35 },
+            "issuer": { "type": "string" }
+          }
+        },
+        "name": { "type": "string" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["referenceCurrency"],
+      "properties": {
+        "dti": { "type": "string" },
+        "tokenId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "referenceCurrency": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "decimals": { "type": "integer", "minimum": 0, "maximum": 36 }
+      }
+    },
+    "ledgerTransaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "type": { "enum": ["TXHS", "SREF"] },
+        "eventIndex": { "type": "integer", "minimum": 0 },
+        "blockNumber": { "type": "integer", "minimum": 0 },
+        "blockHash": { "type": "string" }
+      }
+    },
+    "sender": { "$ref": "#/$defs/account" },
+    "receiver": { "$ref": "#/$defs/account" },
+    "amount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "currency"],
+      "properties": {
+        "value": { "type": "string" },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 3 }
+      }
+    },
+    "tokenQuantity": { "type": "string" },
+    "valueDate": { "type": "string" },
+    "settlementDateTime": { "type": "string" },
+    "finality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "basis"],
+      "properties": {
+        "status": { "enum": ["FINL", "PROV", "PEND", "RVSD", "UNKN"] },
+        "basis": { "type": "array", "items": { "enum": ["LGDS", "DTRM", "PRBL", "LAYR", "OPAT", "BOOK", "RULE"] } },
+        "asserter": { "$ref": "#/$defs/party" },
+        "finalityDateTime": { "type": "string" },
+        "confirmations": { "type": "integer", "minimum": 0 },
+        "requiredConfirmations": { "type": "integer", "minimum": 0 },
+        "designatedSystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "authority": { "type": "string" },
+            "reference": { "type": "string" }
+          }
+        },
+        "attestation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["attestor"],
+          "properties": {
+            "attestor": { "$ref": "#/$defs/party" },
+            "reference": { "type": "string" },
+            "dateTime": { "type": "string" }
+          }
+        },
+        "finalSettlementRef": { "type": "string", "maxLength": 35 }
+      }
+    },
+    "referenceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": { "enum": ["MEMO", "CDSF", "ANON", "LREF", "OFFL"] },
+        "value": { "type": "string" }
+      }
+    },
+    "evidenceSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["NODE", "XPLR", "OPER", "ISSR", "ACSV", "SELF"] },
+        "provider": { "type": "string", "maxLength": 256 },
+        "retrievedAt": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "lei": { "type": "string" },
+        "bic": { "type": "string" }
+      }
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address"],
+      "properties": {
+        "address": { "type": "string", "maxLength": 140 },
+        "owner": { "$ref": "#/$defs/party" }
+      }
+    }
+  }
+}
