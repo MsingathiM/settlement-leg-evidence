@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE. Fictional camt.054. In the Pontes pilot, finality of the payment leg
+  is in T2 or on redemption of the cash token, so this leg is PROV and names
+  where final settlement is expected. Not a production message.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.054.001.08">
+  <BkToCstmrDbtCdtNtfctn>
+    <GrpHdr>
+      <MsgId>EX-PNT-NTF-001</MsgId>
+      <CreDtTm>2026-12-11T11:06:00Z</CreDtTm>
+    </GrpHdr>
+    <Ntfctn>
+      <Id>EX-PNT-NTF-001</Id>
+      <Ntry>
+        <Amt Ccy="EUR">100000.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <ValDt><Dt>2026-12-11</Dt></ValDt>
+        <NtryDtls>
+          <TxDtls>
+            <Refs>
+              <EndToEndId>EX-PNT-100000</EndToEndId>
+              <UETR>c1b2c3d4-e5f6-4789-9012-3456789abcde</UETR>
+            </Refs>
+            <SplmtryData>
+              <Envlp>
+                <SttlmLegEvdnc>
+                  <Prfl>sle/0.1</Prfl>
+                  <Exmpl>true</Exmpl>
+                  <EvdncId>SLE-EX-PNT-001</EvdncId>
+                  <CreDtTm>2026-12-11T11:06:00Z</CreDtTm>
+                  <Instrm>
+                    <Tp>CBTK</Tp>
+                    <Issr><Nm>Example Central Bank</Nm></Issr>
+                  </Instrm>
+                  <Ldgr>
+                    <Prtry><Id>pontes-example</Id><Issr>example central bank</Issr></Prtry>
+                    <Nm>Example DLT settlement platform</Nm>
+                  </Ldgr>
+                  <Asst><Dti>4D6F8H2B3</Dti><Symb>CBTK</Symb><RefCcy>EUR</RefCcy></Asst>
+                  <LdgrTx><Id>PONTES-EX-0001</Id><Tp>SREF</Tp></LdgrTx>
+                  <Amt Ccy="EUR">100000.00</Amt>
+                  <ValDt>2026-12-11</ValDt>
+                  <SttlmDtTm>2026-12-11T11:04:00Z</SttlmDtTm>
+                  <Fnlty>
+                    <Sts>PROV</Sts>
+                    <Bsis>RULE</Bsis>
+                    <Assrtr><Nm>Example Bank NV</Nm><BICFI>EXMPNL2AXXX</BICFI></Assrtr>
+                    <FnlSttlmRef>T2-PEND-EX-01</FnlSttlmRef>
+                  </Fnlty>
+                  <RefBdg><Mtd>LREF</Mtd><Val>PONTES-EX-0001</Val></RefBdg>
+                  <EvdncSrc>
+                    <Tp>OPER</Tp>
+                    <Prvdr>example DLT settlement platform</Prvdr>
+                    <RtrvdDtTm>2026-12-11T11:06:00Z</RtrvdDtTm>
+                  </EvdncSrc>
+                </SttlmLegEvdnc>
+              </Envlp>
+            </SplmtryData>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+    </Ntfctn>
+  </BkToCstmrDbtCdtNtfctn>
+</Document>
