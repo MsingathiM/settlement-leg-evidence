@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE. Fictional camt.054 debit/credit notification.
+  The settlement leg is carried in supplementary data, which is where this
+  profile says the evidence belongs. The transaction hash is invented.
+  Not a production message and not schema-certified.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.054.001.08">
+  <BkToCstmrDbtCdtNtfctn>
+    <GrpHdr>
+      <MsgId>EX-EURC-NTF-001</MsgId>
+      <CreDtTm>2026-12-11T16:05:00Z</CreDtTm>
+    </GrpHdr>
+    <Ntfctn>
+      <Id>EX-EURC-NTF-001</Id>
+      <Ntry>
+        <Amt Ccy="EUR">1000.00</Amt>
+        <CdtDbtInd>DBIT</CdtDbtInd>
+        <Sts><Cd>BOOK</Cd></Sts>
+        <ValDt><Dt>2026-12-11</Dt></ValDt>
+        <AcctSvcrRef>11111111111111111111111111111111111</AcctSvcrRef>
+        <NtryDtls>
+          <TxDtls>
+            <Refs>
+              <EndToEndId>EX-EURC-1000</EndToEndId>
+              <UETR>3f1a0c2e-6b47-4d11-8a90-1c2d3e4f5a6b</UETR>
+            </Refs>
+            <SplmtryData>
+              <PlcAndNm>Ntry/NtryDtls/TxDtls</PlcAndNm>
+              <Envlp>
+                <SttlmLegEvdnc>
+                  <Prfl>sle/0.1</Prfl>
+                  <Exmpl>true</Exmpl>
+                  <EvdncId>SLE-EX-EURC-001</EvdncId>
+                  <CreDtTm>2026-12-11T16:05:00Z</CreDtTm>
+                  <Instrm>
+                    <Tp>STBC</Tp>
+                    <Issr><Nm>Circle</Nm></Issr>
+                    <RegnClssfctn>e-money token</RegnClssfctn>
+                  </Instrm>
+                  <Ldgr>
+                    <ChainId>eip155:1</ChainId>
+                    <Nm>Ethereum mainnet</Nm>
+                  </Ldgr>
+                  <Asst>
+                    <TknId>eip155:1/erc20:0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c</TknId>
+                    <Symb>EURC</Symb>
+                    <RefCcy>EUR</RefCcy>
+                    <Dcmls>6</Dcmls>
+                  </Asst>
+                  <LdgrTx>
+                    <Id>0x1111111111111111111111111111111111111111111111111111111111111111</Id>
+                    <Tp>TXHS</Tp>
+                    <EvtIndx>0</EvtIndx>
+                  </LdgrTx>
+                  <Sndr><Adr>0x1111111111111111111111111111111111111111</Adr></Sndr>
+                  <Rcvr><Adr>0x2222222222222222222222222222222222222222</Adr></Rcvr>
+                  <Amt Ccy="EUR">1000.00</Amt>
+                  <TknQty>1000</TknQty>
+                  <ValDt>2026-12-11</ValDt>
+                  <SttlmDtTm>2026-12-11T16:04:12Z</SttlmDtTm>
+                  <Fnlty>
+                    <Sts>FINL</Sts>
+                    <Bsis>PRBL</Bsis>
+                    <Assrtr>
+                      <Nm>Example Bank NV</Nm>
+                      <LEI>EXAMPLEBANK000000014</LEI>
+                      <BICFI>EXMPNL2AXXX</BICFI>
+                    </Assrtr>
+                    <FnltyDtTm>2026-12-11T16:06:00Z</FnltyDtTm>
+                    <Conf>20</Conf>
+                    <ReqdConf>12</ReqdConf>
+                  </Fnlty>
+                  <RefBdg>
+                    <Mtd>CDSF</Mtd>
+                    <Val>3f1a0c2e-6b47-4d11-8a90-1c2d3e4f5a6b</Val>
+                  </RefBdg>
+                  <EvdncSrc>
+                    <Tp>NODE</Tp>
+                    <Prvdr>https://ethereum-rpc.publicnode.com</Prvdr>
+                    <RtrvdDtTm>2026-12-11T16:05:30Z</RtrvdDtTm>
+                  </EvdncSrc>
+                </SttlmLegEvdnc>
+              </Envlp>
+            </SplmtryData>
+          </TxDtls>
+        </NtryDtls>
+      </Ntry>
+    </Ntfctn>
+  </BkToCstmrDbtCdtNtfctn>
+</Document>

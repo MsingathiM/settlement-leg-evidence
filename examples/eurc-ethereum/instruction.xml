@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE. Fictional customer initiation. Not a production message. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>EX-EURC-MSG-001</MsgId>
+      <CreDtTm>2026-12-11T09:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>EX-EURC-PMT-001</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <ReqdExctnDt><Dt>2026-12-11</Dt></ReqdExctnDt>
+      <Dbtr><Nm>Example Debtor BV</Nm></Dbtr>
+      <DbtrAcct><Id><IBAN>NL00EXMP0123456789</IBAN></Id></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>EXMPNL2AXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtTrfTxInf>
+        <PmtId>
+          <InstrId>EX-EURC-INSTR</InstrId>
+          <EndToEndId>EX-EURC-1000</EndToEndId>
+          <UETR>3f1a0c2e-6b47-4d11-8a90-1c2d3e4f5a6b</UETR>
+        </PmtId>
+        <Amt><InstdAmt Ccy="EUR">1000.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>EXMPDEFFXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Example Supplier GmbH</Nm></Cdtr>
+        <CdtrAcct>
+          <Id><Othr><Id>0x2222222222222222222222222222222222222222</Id></Othr></Id>
+        </CdtrAcct>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>
