@@ -1,0 +1,15 @@
+Settlement leg evidence
+Copyright 2026 Msingathi Majola
+
+This product is a draft data profile and a validator. It is not a
+publication of the International Organization for Standardization and
+it is not endorsed by ISO or by Swift. ISO 20022 is a standard of ISO.
+
+USDC and EURC are identifiers of tokens issued by their respective
+issuers. The contract addresses in the built-in registry are published
+by Circle and are used here only to recognise those tokens.
+
+examples/usdc-ethereum records one public Ethereum transaction. The
+payment messages in the examples are fictional.
+
+This product does not generate account statements from a ledger.

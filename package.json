@@ -1,0 +1,42 @@
+{
+  "name": "settlement-leg-evidence",
+  "version": "0.1.0",
+  "description": "Instrument-neutral settlement leg evidence profile for ISO 20022 payments, with an open-source validator. It checks one transaction on Ethereum, Base, Solana or Tron for the built-in USDC, EURC, USDT and PYUSD registry, or for any other token the record describes.",
+  "license": "Apache-2.0",
+  "author": "Msingathi Majola",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sle-validate": "dist/src/cli.js"
+  },
+  "files": [
+    "dist/src",
+    "schema",
+    "examples",
+    "SPEC.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "validate": "node dist/src/cli.js",
+    "examples": "npm run build && node scripts/run-examples.mjs",
+    "demo:live": "npm run build && node dist/scripts/live-demo.js"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.0.1",
+    "fast-xml-parser": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0"
+  }
+}
