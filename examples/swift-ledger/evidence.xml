@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE. Fictional pacs.002 for a tokenised-deposit leg on a shared ledger.
+  Status is PROV: the ledger movement is not final settlement. The asserter
+  says final settlement will be the RTGS leg SLE-EX-RTGS-001. This file does
+  not describe Swift's live service. Not a production message.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.10">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>EX-SL-STS-001</MsgId>
+      <CreDtTm>2026-12-11T22:10:00Z</CreDtTm>
+    </GrpHdr>
+    <TxInfAndSts>
+      <OrgnlGrpInf>
+        <OrgnlMsgId>EX-SL-MSG-001</OrgnlMsgId>
+        <OrgnlMsgNmId>pacs.008.001.08</OrgnlMsgNmId>
+      </OrgnlGrpInf>
+      <OrgnlEndToEndId>EX-SL-10000</OrgnlEndToEndId>
+      <OrgnlUETR>b1b2c3d4-e5f6-4789-8012-3456789abcde</OrgnlUETR>
+      <TxSts>ACSP</TxSts>
+      <SplmtryData>
+        <Envlp>
+          <SttlmLegEvdnc>
+            <Prfl>sle/0.1</Prfl>
+            <Exmpl>true</Exmpl>
+            <EvdncId>SLE-EX-SL-001</EvdncId>
+            <CreDtTm>2026-12-11T22:10:00Z</CreDtTm>
+            <Leg><Seq>1</Seq><Role>IBST</Role></Leg>
+            <Instrm>
+              <Tp>TDEP</Tp>
+              <Issr><Nm>Example Deposit Issuer</Nm><LEI>EXAMPLEISSUER0000094</LEI></Issr>
+            </Instrm>
+            <Ldgr>
+              <Dli>3C5D7F9H2</Dli>
+              <Prtry><Id>shared-ledger-example</Id><Issr>example operator</Issr></Prtry>
+              <Nm>Example shared ledger</Nm>
+            </Ldgr>
+            <Asst>
+              <Dti>2B4D6F8H1</Dti>
+              <Symb>EXDEP</Symb>
+              <RefCcy>USD</RefCcy>
+            </Asst>
+            <LdgrTx><Id>SL-EX-0001</Id><Tp>SREF</Tp></LdgrTx>
+            <Amt Ccy="USD">10000.00</Amt>
+            <ValDt>2026-12-11</ValDt>
+            <SttlmDtTm>2026-12-11T22:08:00Z</SttlmDtTm>
+            <Fnlty>
+              <Sts>PROV</Sts>
+              <Bsis>OPAT</Bsis>
+              <Assrtr><Nm>Example Bank NV</Nm><BICFI>EXMPNL2AXXX</BICFI></Assrtr>
+              <Attstn>
+                <Attstr><Nm>Example Ledger Operator</Nm></Attstr>
+                <Ref>ATT-EX-0001</Ref>
+                <DtTm>2026-12-11T22:08:30Z</DtTm>
+              </Attstn>
+              <FnlSttlmRef>SLE-EX-RTGS-001</FnlSttlmRef>
+            </Fnlty>
+            <RefBdg><Mtd>LREF</Mtd><Val>SL-EX-0001</Val></RefBdg>
+            <EvdncSrc>
+              <Tp>OPER</Tp>
+              <Prvdr>example shared ledger</Prvdr>
+              <RtrvdDtTm>2026-12-11T22:10:00Z</RtrvdDtTm>
+            </EvdncSrc>
+          </SttlmLegEvdnc>
+        </Envlp>
+      </SplmtryData>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>

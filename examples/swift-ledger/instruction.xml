@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- EXAMPLE. Fictional instruction. Not a production message. The ledger movement in the evidence is provisional: final settlement is elsewhere. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>EX-SL-MSG-001</MsgId>
+      <CreDtTm>2026-12-11T22:00:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <SttlmInf><SttlmMtd>INDA</SttlmMtd></SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <EndToEndId>EX-SL-10000</EndToEndId>
+        <UETR>b1b2c3d4-e5f6-4789-8012-3456789abcde</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="USD">10000.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-12-11</IntrBkSttlmDt>
+      <ChrgBr>SHAR</ChrgBr>
+      <Dbtr><Nm>Example Debtor</Nm></Dbtr>
+      <DbtrAgt><FinInstnId><BICFI>EXMPNL2AXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtrAgt><FinInstnId><BICFI>EXMPUS33XXX</BICFI></FinInstnId></CdtrAgt>
+      <Cdtr><Nm>Example Creditor</Nm></Cdtr>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>
