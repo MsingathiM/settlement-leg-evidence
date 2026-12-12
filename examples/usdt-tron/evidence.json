@@ -1,0 +1,57 @@
+{
+  "profile": "sle/0.1",
+  "example": true,
+  "evidenceId": "SLE-EX-TRON-001",
+  "createdAt": "2026-12-12T09:13:00Z",
+  "instruction": {
+    "uetr": "a7c9e667-7425-40de-844b-e07fc1f90ae7",
+    "endToEndId": "EX-USDT-4703",
+    "messageId": "EX-TRON-MSG-001",
+    "messageType": "pacs.008.001.08"
+  },
+  "leg": { "sequence": 1, "role": "IBST" },
+  "instrument": {
+    "type": "STBC",
+    "issuer": { "name": "Tether" }
+  },
+  "ledger": {
+    "chainId": "tron:728126428",
+    "name": "Tron mainnet"
+  },
+  "asset": {
+    "tokenId": "tron:728126428/trc20:TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+    "symbol": "USDT",
+    "referenceCurrency": "USD",
+    "decimals": 6
+  },
+  "ledgerTransaction": {
+    "id": "a664736a3709f7a37d4dbb5c29516bc2aef78e67fea377bd846400e2b7d51fd8",
+    "type": "TXHS",
+    "eventIndex": 0,
+    "blockNumber": 88797352
+  },
+  "sender": { "address": "TTRdBAXNNLUu6frAPbGzGKdyQEajMM1Jzx" },
+  "receiver": { "address": "TWaRn5dui3m4KBdTqg8HBP8yh312nbJK9E" },
+  "amount": { "value": "4703.00", "currency": "USD" },
+  "tokenQuantity": "4703",
+  "valueDate": "2026-12-12",
+  "settlementDateTime": "2026-12-12T09:12:21Z",
+  "finality": {
+    "status": "FINL",
+    "basis": ["PRBL"],
+    "asserter": {
+      "name": "Example Bank NV",
+      "lei": "EXAMPLEBANK000000014",
+      "bic": "EXMPNL2AXXX"
+    },
+    "finalityDateTime": "2026-12-12T09:13:00Z",
+    "confirmations": 19,
+    "requiredConfirmations": 19
+  },
+  "referenceBinding": { "method": "OFFL" },
+  "evidenceSource": {
+    "type": "NODE",
+    "provider": "https://api.trongrid.io",
+    "retrievedAt": "2026-12-12T09:13:00Z"
+  }
+}
