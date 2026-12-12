@@ -1,0 +1,58 @@
+{
+  "profile": "sle/0.1",
+  "example": true,
+  "evidenceId": "SLE-EX-USDT-001",
+  "createdAt": "2026-12-12T09:11:30Z",
+  "instruction": {
+    "uetr": "e7c9e667-7425-40de-944b-e07fc1f90ae7",
+    "endToEndId": "EX-USDT-50",
+    "messageId": "EX-USDT-MSG-001",
+    "messageType": "pacs.008.001.08"
+  },
+  "leg": { "sequence": 1, "role": "IBST" },
+  "instrument": {
+    "type": "STBC",
+    "issuer": { "name": "Tether" }
+  },
+  "ledger": {
+    "chainId": "eip155:1",
+    "name": "Ethereum mainnet"
+  },
+  "asset": {
+    "tokenId": "eip155:1/erc20:0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    "symbol": "USDT",
+    "referenceCurrency": "USD",
+    "decimals": 6
+  },
+  "ledgerTransaction": {
+    "id": "0xf636d51d782c242c9b730ccd5749bba13f8ca23cee611df14a9860191e657ff5",
+    "type": "TXHS",
+    "eventIndex": 3,
+    "blockNumber": 26613169,
+    "blockHash": "0xc461abc49e318e214df3a5ccdbf6ec0b79bdb768bfb0c8d666cd52f665a903a6"
+  },
+  "sender": { "address": "0x000000000004444c5dc75cb358380d2e3de08a90" },
+  "receiver": { "address": "0x6f858f383842c887a82d30b392cfc686938413ec" },
+  "amount": { "value": "50.00", "currency": "USD" },
+  "tokenQuantity": "50",
+  "valueDate": "2026-12-12",
+  "settlementDateTime": "2026-12-12T09:10:59Z",
+  "finality": {
+    "status": "FINL",
+    "basis": ["PRBL"],
+    "asserter": {
+      "name": "Example Bank NV",
+      "lei": "EXAMPLEBANK000000014",
+      "bic": "EXMPNL2AXXX"
+    },
+    "finalityDateTime": "2026-12-12T09:11:30Z",
+    "confirmations": 12,
+    "requiredConfirmations": 12
+  },
+  "referenceBinding": { "method": "OFFL" },
+  "evidenceSource": {
+    "type": "NODE",
+    "provider": "https://ethereum-rpc.publicnode.com",
+    "retrievedAt": "2026-12-12T09:11:30Z"
+  }
+}
