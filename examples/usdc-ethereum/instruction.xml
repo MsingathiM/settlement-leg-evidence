@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXAMPLE. Fictional payment instruction, not a production message.
+  The matching evidence.json uses a real public USDC transfer observed on
+  Ethereum on 12 Dec 2026 (499 USDC). The parties in this instruction are fictional.
+  The instruction deliberately does not name the wallet or the transaction:
+  that is the gap the evidence record fills.
+-->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
+  <FIToFICstmrCdtTrf>
+    <GrpHdr>
+      <MsgId>EX-USDC-MSG-001</MsgId>
+      <CreDtTm>2026-12-12T08:30:00Z</CreDtTm>
+      <NbOfTxs>1</NbOfTxs>
+      <SttlmInf>
+        <SttlmMtd>INDA</SttlmMtd>
+      </SttlmInf>
+    </GrpHdr>
+    <CdtTrfTxInf>
+      <PmtId>
+        <InstrId>EX-USDC-INSTR</InstrId>
+        <EndToEndId>EX-USDC-499</EndToEndId>
+        <UETR>7c9e6679-7425-40de-944b-e07fc1f90ae7</UETR>
+      </PmtId>
+      <IntrBkSttlmAmt Ccy="USD">499.00</IntrBkSttlmAmt>
+      <IntrBkSttlmDt>2026-12-12</IntrBkSttlmDt>
+      <ChrgBr>SHAR</ChrgBr>
+      <Dbtr><Nm>Example Debtor</Nm></Dbtr>
+      <DbtrAgt><FinInstnId><BICFI>EXMPNL2AXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtrAgt><FinInstnId><BICFI>EXMPUS33XXX</BICFI></FinInstnId></CdtrAgt>
+      <Cdtr><Nm>Example Creditor</Nm></Cdtr>
+    </CdtTrfTxInf>
+  </FIToFICstmrCdtTrf>
+</Document>

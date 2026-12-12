@@ -1,0 +1,59 @@
+{
+  "profile": "sle/0.1",
+  "example": true,
+  "evidenceId": "SLE-EX-USDC-001",
+  "createdAt": "2026-12-12T08:40:00Z",
+  "instruction": {
+    "uetr": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    "endToEndId": "EX-USDC-499",
+    "messageId": "EX-USDC-MSG-001",
+    "messageType": "pacs.008.001.08"
+  },
+  "leg": { "sequence": 1, "role": "IBST" },
+  "instrument": {
+    "type": "STBC",
+    "issuer": { "name": "Circle" },
+    "regulatoryClassification": "e-money token"
+  },
+  "ledger": {
+    "chainId": "eip155:1",
+    "name": "Ethereum mainnet"
+  },
+  "asset": {
+    "tokenId": "eip155:1/erc20:0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "symbol": "USDC",
+    "referenceCurrency": "USD",
+    "decimals": 6
+  },
+  "ledgerTransaction": {
+    "id": "0xc8f8d485705c86b5ab52da30c04b1a9f76a71d7177eeb259ee0a7bdab73ffded",
+    "type": "TXHS",
+    "eventIndex": 0,
+    "blockNumber": 26612988,
+    "blockHash": "0xaf2abe479f9624568f18a7d667719e081888d1e9d42213fdd9f77dde703bdd2f"
+  },
+  "sender": { "address": "0xe4486b9013f078c4193a4be2ab4aa650476b83a1" },
+  "receiver": { "address": "0x05ff6964d21e5dae3b1010d5ae0465b3c450f381" },
+  "amount": { "value": "499.00", "currency": "USD" },
+  "tokenQuantity": "499",
+  "valueDate": "2026-12-12",
+  "settlementDateTime": "2026-12-12T08:34:35Z",
+  "finality": {
+    "status": "FINL",
+    "basis": ["PRBL"],
+    "asserter": {
+      "name": "Example Bank NV",
+      "lei": "EXAMPLEBANK000000014",
+      "bic": "EXMPNL2AXXX"
+    },
+    "finalityDateTime": "2026-12-12T08:38:00Z",
+    "confirmations": 20,
+    "requiredConfirmations": 12
+  },
+  "referenceBinding": { "method": "OFFL" },
+  "evidenceSource": {
+    "type": "NODE",
+    "provider": "https://ethereum-rpc.publicnode.com",
+    "retrievedAt": "2026-12-12T08:40:00Z"
+  }
+}
