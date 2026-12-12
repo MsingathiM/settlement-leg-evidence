@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Specification — Settlement leg evidence</title>
+  <meta name="description" content="Profile sle/0.1. Draft settlement leg evidence for ISO 20022 status and reporting messages. Not an ISO 20022 message. The change request has not been submitted.">
+  <link rel="canonical" href="https://msingathim.github.io/settlement-leg-evidence/spec.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <p class="kicker">Profile sle/0.1 · Draft</p>
+      <a class="wordmark" href="index.html">Settlement leg evidence</a>
+      <p class="mast-meta">Specification. This page follows <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/SPEC.md">SPEC.md</a>.</p>
+    </div>
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Page">
+        <a href="index.html#overview">Overview</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#messages">Messages</a>
+        <a href="index.html#chains">Chains</a>
+        <a href="index.html#examples">Examples</a>
+        <a href="index.html#quick-start">Quick start</a>
+        <a href="index.html#limits">Limits</a>
+        <a href="spec.html" aria-current="page">Specification</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <article class="prose">
+      <div class="wrap lead-inner">
+        <h1>Settlement leg evidence</h1>
+        <p class="lede">Profile <code>sle/0.1</code>. Draft. This is not an ISO 20022 message, and it has not been submitted to the Registration Authority.</p>
+        <p class="byline">Author <a href="https://msimajola.com">Msingathi Majola</a> · Licence <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/LICENSE">Apache-2.0</a></p>
+        <div class="plates">
+          <aside class="plate plate-stop" aria-labelledby="not-submitted">
+            <p class="plate-label" id="not-submitted">Not submitted</p>
+            <p>The ISO 20022 change request draft is <strong>not submitted</strong>. It is marked <strong>DRAFT: NOT SUBMITTED</strong>. Nothing here has been sent to ISO, to Swift, or to anyone else.</p>
+          </aside>
+          <aside class="plate plate-limit" aria-labelledby="chain-check">
+            <p class="plate-label" id="chain-check">Chain check</p>
+            <p>A chain check confirms the named transfer but does not decide legal finality. <code>FINL</code> is a claim, with a basis and an asserter.</p>
+          </aside>
+        </div>
+        <p>It is a proposed, instrument-neutral way to record, after the fact, how one payment obligation was settled and whether that settlement is final. It is written so that a resubmission of ISO 20022 change request 1627, or a market practice group, can reuse the core. It is not a competing product standard. The reasoning is in <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/REVIEW.md">REVIEW.md</a>. The draft change request is in <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/CHANGE_REQUEST_DRAFT.md">CHANGE_REQUEST_DRAFT.md</a> and is marked not submitted.</p>
+        <nav class="toc" aria-label="Specification sections">
+          <p class="plate-label">Contents</p>
+          <ol>
+            <li><a href="#record">The record, in one sentence</a></li>
+            <li><a href="#carried">Where it is carried</a></li>
+            <li><a href="#does-not">What this profile does not do</a></li>
+            <li><a href="#fields">Fields</a></li>
+            <li><a href="#rules">Rules the validator applies</a></li>
+            <li><a href="#chains">Checking a public chain</a></li>
+            <li><a href="#samples">Samples</a></li>
+            <li><a href="#open-points">Open points</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="record">1. The record, in one sentence</h2>
+        <p>For the obligation identified by this UETR or EndToEndId: this instrument, on this ledger, in this asset, moved in this transaction, for this amount, at this time, and the reporting party asserts this finality status on this basis, having read it from this source.</p>
+
+        <h2 id="carried">2. Where it is carried</h2>
+        <p>The evidence belongs in the messages that report what happened:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Message</th><th>Where</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>pacs.002</td>
+                <td><code>TxInfAndSts/SplmtryData/Envlp/SttlmLegEvdnc</code></td>
+              </tr>
+              <tr>
+                <td>camt.052, camt.053, camt.054</td>
+                <td><code>Ntry/NtryDtls/TxDtls/SplmtryData/Envlp/SttlmLegEvdnc</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The instruction is not changed. pain.001, pacs.008 and pacs.009 keep their current fields. The evidence points at them by UETR and EndToEndId, which those messages already have.</p>
+        <p><code>SupplementaryData</code> already exists on these messages. Using it needs no new message version. A community can carry <code>SttlmLegEvdnc</code> there bilaterally today. Registration of that structure, and later a proper component in the message, is what the draft change request asks for. Until then, anything in supplementary data is a private agreement, not part of the published standard.</p>
+
+        <h2 id="does-not">3. What this profile does not do</h2>
+        <ul>
+          <li>It does not generate account statements. camt.053 and camt.054 remain the statement and the notification. This profile is one block inside them.</li>
+          <li>It does not watch an account, scan a range of blocks, or build a balance. The validator reads the one transaction named in the record.</li>
+          <li>It does not decide legal finality. <code>FINL</code> is a claim, with a basis and an asserter. A chain check can confirm that a transfer is in a receipt. It cannot confirm that a court or a designated system would treat it as final.</li>
+          <li>It is not limited to stablecoins. The same fields describe a tokenised deposit, tokenised central bank money, a conventional RTGS payment, and a book transfer.</li>
+        </ul>
+
+        <h2 id="fields">4. Fields</h2>
+        <p>JSON names are the profile. XML names are the tags inside <code>SttlmLegEvdnc</code>. "Reuse" means the type or the identifier already exists in ISO 20022 or in another ISO standard. "New" means no current element can hold it.</p>
+        <p class="scroll-hint">On a narrow screen, scroll the table sideways.</p>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr>
+                <th>JSON</th>
+                <th>XML</th>
+                <th>Required</th>
+                <th>Reuse or new</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>profile</code></td>
+                <td><code>Prfl</code></td>
+                <td>yes</td>
+                <td>fixed value <code>sle/0.1</code></td>
+              </tr>
+              <tr>
+                <td><code>example</code></td>
+                <td><code>Exmpl</code></td>
+                <td>no</td>
+                <td><code>true</code> on every sample in this repository</td>
+              </tr>
+              <tr>
+                <td><code>evidenceId</code></td>
+                <td><code>EvdncId</code></td>
+                <td>yes</td>
+                <td>new. 1–35 characters, so one record can point at another</td>
+              </tr>
+              <tr>
+                <td><code>createdAt</code></td>
+                <td><code>CreDtTm</code></td>
+                <td>yes</td>
+                <td>ISODateTime, the time this record was written</td>
+              </tr>
+              <tr>
+                <td><code>instruction.uetr</code></td>
+                <td><code>InstrRef/UETR</code>, or the host message's <code>OrgnlUETR</code> / <code>Refs/UETR</code></td>
+                <td>one of UETR or EndToEndId</td>
+                <td>UETR, UUIDv4. Do not repeat it in the envelope when the host message already has it</td>
+              </tr>
+              <tr>
+                <td><code>instruction.endToEndId</code></td>
+                <td><code>InstrRef/EndToEndId</code> or the host's <code>OrgnlEndToEndId</code> / <code>Refs/EndToEndId</code></td>
+                <td>one of the two</td>
+                <td>EndToEndId, Max35Text</td>
+              </tr>
+              <tr>
+                <td><code>instruction.transactionId</code></td>
+                <td><code>InstrRef/TxId</code></td>
+                <td>no</td>
+                <td>TxId, Max35Text</td>
+              </tr>
+              <tr>
+                <td><code>instruction.instructionId</code></td>
+                <td><code>InstrRef/InstrId</code></td>
+                <td>no</td>
+                <td>InstrId, Max35Text</td>
+              </tr>
+              <tr>
+                <td><code>instruction.messageId</code></td>
+                <td><code>InstrRef/MsgId</code> or <code>OrgnlMsgId</code></td>
+                <td>no</td>
+                <td>MsgId</td>
+              </tr>
+              <tr>
+                <td><code>instruction.messageType</code></td>
+                <td><code>InstrRef/MsgTp</code> or <code>OrgnlMsgNmId</code></td>
+                <td>no</td>
+                <td>for example <code>pacs.008.001.08</code></td>
+              </tr>
+              <tr>
+                <td><code>leg.sequence</code></td>
+                <td><code>Leg/Seq</code></td>
+                <td>no</td>
+                <td>which leg, when funding, the interbank leg and redemption are separate</td>
+              </tr>
+              <tr>
+                <td><code>leg.role</code></td>
+                <td><code>Leg/Role</code></td>
+                <td>no</td>
+                <td>new code: <code>IBST</code>, <code>FUND</code>, <code>REDM</code>, <code>CUST</code></td>
+              </tr>
+              <tr>
+                <td><code>instrument.type</code></td>
+                <td><code>Instrm/Tp</code></td>
+                <td>yes</td>
+                <td>new code. Not <code>SettlementMethod1Code</code>: INDA, INGA, COVE and CLRG say who settles, not what the asset is</td>
+              </tr>
+              <tr>
+                <td><code>instrument.issuer</code></td>
+                <td><code>Instrm/Issr</code></td>
+                <td>for STBC, TDEP, CBTK; a missing issuer is a warning</td>
+                <td>party: <code>Nm</code>, <code>LEI</code> (ISO 17442), <code>BICFI</code></td>
+              </tr>
+              <tr>
+                <td><code>instrument.regulatoryClassification</code></td>
+                <td><code>Instrm/RegnClssfctn</code></td>
+                <td>no</td>
+                <td>free text, for example <code>e-money token</code></td>
+              </tr>
+              <tr>
+                <td><code>ledger.chainId</code></td>
+                <td><code>Ldgr/ChainId</code></td>
+                <td>one ledger identifier</td>
+                <td>new. CAIP-2. <code>ClrSys</code> is 3 characters and cannot hold this</td>
+              </tr>
+              <tr>
+                <td><code>ledger.dli</code></td>
+                <td><code>Ldgr/Dli</code></td>
+                <td>one ledger identifier</td>
+                <td>ISO 24165 Digital Ledger Identifier. The identifier exists; the element in a payment message does not</td>
+              </tr>
+              <tr>
+                <td><code>ledger.clearingSystem</code></td>
+                <td><code>Ldgr/ClrSys</code></td>
+                <td>one ledger identifier, and required for RTGS</td>
+                <td><code>ExternalCashClearingSystem1Code</code>, for example <code>TGT</code>, <code>FDW</code></td>
+              </tr>
+              <tr>
+                <td><code>ledger.proprietary</code></td>
+                <td><code>Ldgr/Prtry/Id</code>, <code>Ldgr/Prtry/Issr</code></td>
+                <td>one ledger identifier</td>
+                <td>the proprietary-code pattern already used by <code>ClrSys/Prtry</code></td>
+              </tr>
+              <tr>
+                <td><code>ledger.name</code></td>
+                <td><code>Ldgr/Nm</code></td>
+                <td>no</td>
+                <td>display name</td>
+              </tr>
+              <tr>
+                <td><code>asset.dti</code></td>
+                <td><code>Asst/Dti</code></td>
+                <td>one of DTI or token id, for a token</td>
+                <td>ISO 24165 DTI</td>
+              </tr>
+              <tr>
+                <td><code>asset.tokenId</code></td>
+                <td><code>Asst/TknId</code></td>
+                <td>one of the two, for a token</td>
+                <td>new. CAIP-19. A contract address does not fit <code>CashAccount/Id/Othr/Id</code> (Max34Text): an EVM address is 42 characters</td>
+              </tr>
+              <tr>
+                <td><code>asset.symbol</code></td>
+                <td><code>Asst/Symb</code></td>
+                <td>no</td>
+                <td>short name, for example <code>USDC</code></td>
+              </tr>
+              <tr>
+                <td><code>asset.referenceCurrency</code></td>
+                <td><code>Asst/RefCcy</code></td>
+                <td>yes</td>
+                <td>ISO 4217. The currency the amount is expressed in</td>
+              </tr>
+              <tr>
+                <td><code>asset.decimals</code></td>
+                <td><code>Asst/Dcmls</code></td>
+                <td>no</td>
+                <td>how many base units make one token. USDC and EURC use 6</td>
+              </tr>
+              <tr>
+                <td><code>ledgerTransaction.id</code></td>
+                <td><code>LdgrTx/Id</code></td>
+                <td>yes</td>
+                <td>new, up to 140 characters. <code>ClrSysRef</code> and <code>AcctSvcrRef</code> are Max35Text. An EVM hash is 66 characters with the <code>0x</code> prefix. A Solana signature is up to 88</td>
+              </tr>
+              <tr>
+                <td><code>ledgerTransaction.type</code></td>
+                <td><code>LdgrTx/Tp</code></td>
+                <td>yes</td>
+                <td><code>TXHS</code> (hash or signature) or <code>SREF</code> (a system reference, such as an RTGS reference)</td>
+              </tr>
+              <tr>
+                <td><code>ledgerTransaction.eventIndex</code></td>
+                <td><code>LdgrTx/EvtIndx</code></td>
+                <td>no</td>
+                <td>which log of this one transaction. On an EVM receipt this is the 0-based position in that transaction's logs, not the block log index</td>
+              </tr>
+              <tr>
+                <td><code>ledgerTransaction.blockNumber</code></td>
+                <td><code>LdgrTx/BlckNb</code></td>
+                <td>no</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td><code>ledgerTransaction.blockHash</code></td>
+                <td><code>LdgrTx/BlckHash</code></td>
+                <td>no</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td><code>sender.address</code></td>
+                <td><code>Sndr/Adr</code></td>
+                <td>no</td>
+                <td>up to 140 characters. Optional <code>Sndr/Ownr</code> is a party</td>
+              </tr>
+              <tr>
+                <td><code>receiver.address</code></td>
+                <td><code>Rcvr/Adr</code></td>
+                <td>for a token; a missing receiver is a warning</td>
+                <td>same. On Solana this is the wallet owner, not the token account</td>
+              </tr>
+              <tr>
+                <td><code>amount</code></td>
+                <td><code>Amt</code> with <code>Ccy</code></td>
+                <td>yes</td>
+                <td><code>ActiveCurrencyAndAmount</code>: a decimal with at most 5 fraction digits, and an ISO 4217 currency. This is the settlement amount in the reference currency</td>
+              </tr>
+              <tr>
+                <td><code>tokenQuantity</code></td>
+                <td><code>TknQty</code></td>
+                <td>no</td>
+                <td>the token quantity, when it should be stated separately. If it differs from <code>amount</code>, par is not assumed</td>
+              </tr>
+              <tr>
+                <td><code>valueDate</code></td>
+                <td><code>ValDt</code></td>
+                <td>yes</td>
+                <td>ISODate. Same role as <code>IntrBkSttlmDt</code> and <code>ValDt</code></td>
+              </tr>
+              <tr>
+                <td><code>settlementDateTime</code></td>
+                <td><code>SttlmDtTm</code></td>
+                <td>yes</td>
+                <td>ISODateTime with a UTC offset. A value date cannot carry the time the ledger recorded the transfer</td>
+              </tr>
+              <tr>
+                <td><code>finality.status</code></td>
+                <td><code>Fnlty/Sts</code></td>
+                <td>yes</td>
+                <td>new. See below. <code>ACSC</code> and <code>ACCC</code> are account-entry statuses. Their published definition says they are not financial information</td>
+              </tr>
+              <tr>
+                <td><code>finality.basis</code></td>
+                <td><code>Fnlty/Bsis</code></td>
+                <td>at least one when status is <code>FINL</code></td>
+                <td>new, repeatable</td>
+              </tr>
+              <tr>
+                <td><code>finality.asserter</code></td>
+                <td><code>Fnlty/Assrtr</code></td>
+                <td>required for <code>FINL</code> and <code>PROV</code></td>
+                <td>the party that asserts the status. This is not the evidence source, and it is not the attestor</td>
+              </tr>
+              <tr>
+                <td><code>finality.finalityDateTime</code></td>
+                <td><code>Fnlty/FnltyDtTm</code></td>
+                <td>no</td>
+                <td>when the status became true. Must not be earlier than <code>settlementDateTime</code></td>
+              </tr>
+              <tr>
+                <td><code>finality.confirmations</code></td>
+                <td><code>Fnlty/Conf</code></td>
+                <td>required with basis <code>PRBL</code></td>
+                <td>how many were observed when the record was written</td>
+              </tr>
+              <tr>
+                <td><code>finality.requiredConfirmations</code></td>
+                <td><code>Fnlty/ReqdConf</code></td>
+                <td>required with basis <code>PRBL</code></td>
+                <td>the policy the asserter is applying</td>
+              </tr>
+              <tr>
+                <td><code>finality.designatedSystem</code></td>
+                <td><code>Fnlty/DsgntSys/Nm</code>, <code>Authrty</code>, <code>Ref</code></td>
+                <td>required with basis <code>LGDS</code></td>
+                <td>the designated or recognised system, for example T2</td>
+              </tr>
+              <tr>
+                <td><code>finality.attestation</code></td>
+                <td><code>Fnlty/Attstn</code></td>
+                <td>required with basis <code>OPAT</code></td>
+                <td><code>Attstr</code> (a party), <code>Ref</code>, <code>DtTm</code>. The attestor may be the operator. The asserter is who relies on that attestation</td>
+              </tr>
+              <tr>
+                <td><code>finality.finalSettlementRef</code></td>
+                <td><code>Fnlty/FnlSttlmRef</code></td>
+                <td>no; named when status is <code>PROV</code></td>
+                <td>the <code>evidenceId</code> of the leg on which final settlement is expected. This tool does not fetch that other record</td>
+              </tr>
+              <tr>
+                <td><code>referenceBinding.method</code></td>
+                <td><code>RefBdg/Mtd</code></td>
+                <td>no</td>
+                <td>how the ledger transaction points back at the instruction</td>
+              </tr>
+              <tr>
+                <td><code>referenceBinding.value</code></td>
+                <td><code>RefBdg/Val</code></td>
+                <td>depends on the method</td>
+                <td>the UETR or EndToEndId, or the ledger's own reference</td>
+              </tr>
+              <tr>
+                <td><code>evidenceSource.type</code></td>
+                <td><code>EvdncSrc/Tp</code></td>
+                <td>yes</td>
+                <td>where the facts were read</td>
+              </tr>
+              <tr>
+                <td><code>evidenceSource.provider</code></td>
+                <td><code>EvdncSrc/Prvdr</code></td>
+                <td>no</td>
+                <td>endpoint, operator, or statement source. Up to 256 characters</td>
+              </tr>
+              <tr>
+                <td><code>evidenceSource.retrievedAt</code></td>
+                <td><code>EvdncSrc/RtrvdDtTm</code></td>
+                <td>a missing retrieval time is a warning</td>
+                <td>when they were read</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A ledger is identified by at least one of <code>chainId</code>, <code>dli</code>, <code>clearingSystem</code> and <code>proprietary</code>. A token instrument (<code>STBC</code>, <code>TDEP</code>, <code>CBTK</code>) needs a DTI or a CAIP-19 token id. An RTGS leg needs <code>clearingSystem</code> or <code>proprietary</code>.</p>
+
+        <h3>Finality status</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>FINL</code></td><td>Final on the stated basis: irrevocable and unconditional for that basis</td></tr>
+              <tr><td><code>PROV</code></td><td>Recorded, but final settlement happens elsewhere or later</td></tr>
+              <tr><td><code>PEND</code></td><td>Submitted, not yet recorded with the required certainty</td></tr>
+              <tr><td><code>RVSD</code></td><td>Reverted, failed, or dropped</td></tr>
+              <tr><td><code>UNKN</code></td><td>The reporting party cannot tell</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Finality basis</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>LGDS</code></td><td>Legal finality of a designated or recognised system (for example a system designated under the EU Settlement Finality Directive, or a funds transfer under US Regulation J)</td></tr>
+              <tr><td><code>DTRM</code></td><td>Deterministic consensus finality (a finalized checkpoint, a BFT commit)</td></tr>
+              <tr><td><code>PRBL</code></td><td>Probabilistic finality against a stated number of confirmations</td></tr>
+              <tr><td><code>LAYR</code></td><td>Inherited from an underlying ledger (a layer-2 batch finalized on layer 1)</td></tr>
+              <tr><td><code>OPAT</code></td><td>Attestation by the ledger operator or the instrument issuer</td></tr>
+              <tr><td><code>BOOK</code></td><td>Book entry on the account servicer's own books</td></tr>
+              <tr><td><code>RULE</code></td><td>A scheme rulebook or a bilateral agreement</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A provisional leg is a normal outcome, not a failure. Swift's shared ledger moves tokenised deposits and then completes final settlement through existing systems. In the Pontes pilot, finality of the payment leg is reached in T2, or when the cash token is redeemed. Both are <code>PROV</code> here, with <code>finalSettlementRef</code> pointing at the leg that will be final.</p>
+
+        <h3>Reference binding</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>MEMO</code></td><td>An on-ledger memo carries the UETR or EndToEndId (for example the Solana memo program)</td></tr>
+              <tr><td><code>CDSF</code></td><td>The transaction data ends with the UTF-8 bytes of the UETR or EndToEndId</td></tr>
+              <tr><td><code>ANON</code></td><td>An authorisation nonce equals keccak256 of the UTF-8 UETR (for example ERC-3009)</td></tr>
+              <tr><td><code>LREF</code></td><td>The ledger or RTGS has its own reference field</td></tr>
+              <tr><td><code>OFFL</code></td><td>The ledger transaction carries no reference. This record is the only link</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><code>OFFL</code> is allowed and is reported as a warning. Many transfers on public chains will have no UETR in them. The link then rests on the asserter.</p>
+
+        <h3>Evidence source</h3>
+        <p><code>NODE</code> a ledger node, <code>XPLR</code> a block explorer, <code>OPER</code> the system operator, <code>ISSR</code> the instrument issuer, <code>ACSV</code> an account servicer statement, <code>SELF</code> the reporting party's own assertion. <code>SELF</code> is a warning.</p>
+
+        <h3>Instrument type</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code</th><th>Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>RTGS</code></td><td>Central bank money in a conventional RTGS account (T2, Fedwire Funds)</td></tr>
+              <tr><td><code>CBTK</code></td><td>Tokenised central bank money (a Pontes cash token, a wholesale CBDC)</td></tr>
+              <tr><td><code>TDEP</code></td><td>A tokenised commercial bank deposit</td></tr>
+              <tr><td><code>STBC</code></td><td>A stablecoin or e-money token redeemable at par</td></tr>
+              <tr><td><code>COBM</code></td><td>Commercial bank money in an ordinary account</td></tr>
+              <tr><td><code>OTHR</code></td><td>Anything else, described bilaterally</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>These codes are proposed. They are not in an ISO 20022 external code set.</p>
+
+        <h2 id="rules">5. Rules the validator applies</h2>
+        <p>Errors fail the record. Warnings do not. The chain is not read unless <code>--on-chain</code> is set, and it is skipped when the record has already failed.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Rule</th><th>What it checks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>SLE-000</code></td><td>The record has no errors. Reported only when that is true</td></tr>
+              <tr><td><code>SLE-001</code></td><td><code>profile</code> is <code>sle/0.1</code>. An example is labelled as one</td></tr>
+              <tr><td><code>SLE-002</code></td><td>Required fields are present. <code>evidenceId</code> is 1–35 characters</td></tr>
+              <tr><td><code>SLE-003</code></td><td>UETR or EndToEndId is present</td></tr>
+              <tr><td><code>SLE-004</code></td><td>UETR is a lowercase UUIDv4</td></tr>
+              <tr><td><code>SLE-005</code></td><td>Reference fields fit Max35Text. <code>messageType</code>, if present, looks like pacs.008, pacs.009 or pain.001</td></tr>
+              <tr><td><code>SLE-006</code></td><td>Codes are in the lists above</td></tr>
+              <tr><td><code>SLE-007</code></td><td>The ledger is identified, in the way the instrument requires</td></tr>
+              <tr><td><code>SLE-008</code></td><td><code>chainId</code> is CAIP-2</td></tr>
+              <tr><td><code>SLE-009</code></td><td>Currency is ISO 4217. A token has a DTI or a token id. Decimals are in range</td></tr>
+              <tr><td><code>SLE-010</code></td><td><code>tokenId</code> is CAIP-19 and is on <code>chainId</code>. Built-in assets (section 6) are checked against the issuer's contract or mint, including decimals</td></tr>
+              <tr><td><code>SLE-011</code></td><td>The transaction reference fits the ledger: <code>0x</code> plus 64 hex on an EVM chain, base58 of 64–88 characters on Solana, 64 hex characters on Tron</td></tr>
+              <tr><td><code>SLE-012</code></td><td>Addresses fit the ledger. A token leg with no receiver is a warning</td></tr>
+              <tr><td><code>SLE-013</code></td><td>Amount is a positive decimal, at most 5 fraction digits, in the reference currency</td></tr>
+              <tr><td><code>SLE-014</code></td><td>If <code>tokenQuantity</code> differs from <code>amount</code>, par is not assumed</td></tr>
+              <tr><td><code>SLE-015</code></td><td>Dates parse. <code>createdAt</code> is not in the future. Finality time is not before settlement time</td></tr>
+              <tr><td><code>SLE-016</code></td><td><code>FINL</code> has a basis and an asserter. <code>PROV</code> has an asserter. <code>PRBL</code> has both confirmation counts, and a final claim is not below its own policy. <code>LGDS</code> names the system. <code>OPAT</code> has an attestor</td></tr>
+              <tr><td><code>SLE-017</code></td><td>A token leg should name the issuer</td></tr>
+              <tr><td><code>SLE-018</code></td><td><code>MEMO</code> and <code>CDSF</code> bind the UETR or the EndToEndId. <code>ANON</code> needs a UETR. <code>OFFL</code> is a warning</td></tr>
+              <tr><td><code>SLE-019</code></td><td><code>SELF</code> is a warning. A missing retrieval time is a warning</td></tr>
+              <tr><td><code>SLE-020</code></td><td>A LEI passes the ISO 17442 check digits. A BIC has the right shape</td></tr>
+              <tr><td><code>SLE-030</code></td><td>The instruction file is one pacs.008, pacs.009 or pain.001 transaction</td></tr>
+              <tr><td><code>SLE-031</code></td><td>The evidence file is one record, or one reporting message containing one <code>SttlmLegEvdnc</code></td></tr>
+              <tr><td><code>SLE-040</code></td><td>Instruction and evidence share a UETR or an EndToEndId, and do not disagree where both state one</td></tr>
+              <tr><td><code>SLE-041</code></td><td>In the same currency, the amounts match. A different currency is a warning, because this profile carries no exchange rate</td></tr>
+              <tr><td><code>SLE-042</code></td><td>Value date against <code>IntrBkSttlmDt</code> or <code>ReqdExctnDt</code></td></tr>
+              <tr><td><code>SLE-043</code></td><td>If the instruction itself names a ledger address, it must be the receiver. If it names none, that is reported and the recipient is left to the chain check</td></tr>
+              <tr><td><code>SLE-044</code></td><td>Informational: an instruction settlement method such as INDA does not describe the token leg</td></tr>
+              <tr><td><code>SLE-045</code></td><td>The reporting message's UETR and EndToEndId agree. <code>RJCT</code> contradicts <code>FINL</code>. <code>ACSC</code> and <code>ACCC</code> are reported as account-entry statuses, not as a finality basis. <code>ACSC</code> together with <code>PROV</code> is a warning, because the books can move before final settlement</td></tr>
+              <tr><td><code>SLE-046</code></td><td>A camt entry amount matches when the entry holds one transaction. Entry status <code>BOOK</code> is not final settlement</td></tr>
+              <tr><td><code>SLE-047</code></td><td><code>AcctSvcrRef</code> is only 35 characters. A prefix of a longer ledger reference is reported as such, which is why the full reference lives in this profile</td></tr>
+              <tr><td><code>SLE-050</code></td><td>Whether a chain check applies, and whether an endpoint is configured</td></tr>
+              <tr><td><code>SLE-051</code></td><td>The named transaction exists and succeeded. A revert agrees with <code>RVSD</code> and contradicts <code>FINL</code></td></tr>
+              <tr><td><code>SLE-052</code></td><td>One transfer in that transaction matches the asset, the amount, and the sender and receiver where they are stated</td></tr>
+              <tr><td><code>SLE-053</code></td><td><code>MEMO</code>, <code>CDSF</code> or <code>ANON</code> is present in that transaction's data</td></tr>
+              <tr><td><code>SLE-054</code></td><td>For <code>PRBL</code>, current confirmations meet the stated policy. For <code>DTRM</code> on an EVM chain, the block is within the <code>finalized</code> head. On Solana, <code>finalized</code> commitment is required for <code>FINL</code> on <code>DTRM</code> or <code>PRBL</code>. On Tron, <code>DTRM</code> means the transaction is on the solidity node. <code>LGDS</code>, <code>OPAT</code>, <code>RULE</code> and <code>BOOK</code> are not confirmed from a public ledger</td></tr>
+              <tr><td><code>SLE-059</code></td><td>The chain check says what one transaction contains. It does not decide legal finality</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="chains">6. Checking a public chain</h2>
+        <p>Chains and assets are pluggable. The checker reads one named transaction. It does not watch an account.</p>
+        <p>A built-in registry, <code>src/registry.ts</code>, lists contracts and mints copied from the issuers' own pages on 12 Dec 2026, with decimals read from the token itself the same day (those pages do not state decimals). Every row below is 6 decimals. Adding another built-in asset is one row in that file. A token that is not in the registry is still checked, if the record gives a CAIP-19 id and the decimals.</p>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr><th>Chain</th><th>CAIP-2</th><th>Assets in the registry</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ethereum</td>
+                <td><code>eip155:1</code></td>
+                <td>USDC and EURC (Circle), USDT (Tether), PYUSD (Paxos, published by PayPal)</td>
+              </tr>
+              <tr>
+                <td>Base</td>
+                <td><code>eip155:8453</code></td>
+                <td>USDC and EURC (Circle)</td>
+              </tr>
+              <tr>
+                <td>Solana</td>
+                <td><code>solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp</code></td>
+                <td>USDC and EURC (Circle), USDT (Tether), PYUSD (Paxos, published by PayPal)</td>
+              </tr>
+              <tr>
+                <td>Tron</td>
+                <td><code>tron:728126428</code></td>
+                <td>USDT (Tether)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ethereum and Solana are the chains this profile treats as first-class, because that is where most tokenised payment volume sits. Base was already in the registry. Tron is included because Tether publishes a USDT contract there and a keyless full node answers. The Tron id is the CAIP-2 draft namespace: the decimal form of <code>eth_chainId</code> <code>0x2b6653dc</code>.</p>
+        <p>Any other <code>eip155</code>, <code>solana</code> or <code>tron</code> chain is checked the same way if you pass <code>--rpc &lt;chainId&gt;=&lt;url&gt;</code>. A chain family other than those three needs a new reader, and until then the record is validated against the profile only.</p>
+        <p>Default endpoints, with no key:</p>
+        <p class="scroll-hint">On a narrow screen, scroll the table sideways.</p>
+        <div class="table-wrap">
+          <table class="wide">
+            <thead>
+              <tr><th>Chain</th><th>Endpoint</th><th>Override</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ethereum</td>
+                <td><code>https://ethereum-rpc.publicnode.com</code></td>
+                <td><code>SLE_RPC_ETHEREUM</code> or <code>--rpc eip155:1=</code></td>
+              </tr>
+              <tr>
+                <td>Base</td>
+                <td><code>https://mainnet.base.org</code>, then <code>https://base-rpc.publicnode.com</code></td>
+                <td><code>SLE_RPC_BASE</code></td>
+              </tr>
+              <tr>
+                <td>Solana</td>
+                <td><code>https://api.mainnet-beta.solana.com</code>, then <code>https://solana-rpc.publicnode.com</code></td>
+                <td><code>SLE_RPC_SOLANA</code></td>
+              </tr>
+              <tr>
+                <td>Tron</td>
+                <td><code>https://api.trongrid.io</code>, then <code>https://tron-rpc.publicnode.com</code></td>
+                <td><code>SLE_RPC_TRON</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The calls are, for that one transaction only: on an EVM chain, <code>eth_getTransactionReceipt</code>, <code>eth_getTransactionByHash</code>, <code>eth_blockNumber</code> and <code>eth_getBlockByNumber</code> with the tag <code>finalized</code>; on Solana, <code>getTransaction</code> for that signature; on Tron, <code>wallet/gettransactioninfobyid</code>, <code>wallet/getnowblock</code> and, when the basis is <code>DTRM</code>, <code>walletsolidity/gettransactioninfobyid</code>. There is no <code>eth_getLogs</code> over a range and no account history. Issuer pages: <a href="https://developers.circle.com/stablecoins/usdc-contract-addresses">Circle USDC</a>, <a href="https://developers.circle.com/stablecoins/eurc-contract-addresses">Circle EURC</a>, <a href="https://tether.to/en/supported-protocols/">Tether</a>, <a href="https://www.paypal.com/us/cshelp/article/what-is-paypal-usd-pyusd-help1005">PayPal USD</a>.</p>
+
+        <h2 id="samples">7. Samples</h2>
+        <p>Every sample is marked as an example. The payment parties are fictional.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Directory</th><th>What it shows</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/usdc-ethereum"><code>examples/usdc-ethereum</code></a></td>
+                <td>A fictional pacs.008 of 499 USDC, and a record of a real public Ethereum transaction for that amount, observed on 12 Dec 2026. The instruction names no wallet. Binding is <code>OFFL</code>. <code>npm run demo:live</code> reads this transaction</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/eurc-ethereum"><code>examples/eurc-ethereum</code></a></td>
+                <td>A fictional pain.001 whose creditor account is a wallet, and a camt.054 whose supplementary data carries the leg</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/rtgs-t2"><code>examples/rtgs-t2</code></a></td>
+                <td>T2, <code>CLRG</code> / <code>TGT</code>, final on basis <code>LGDS</code>. The pacs.002 status is <code>ACSC</code>, and the record does not treat <code>ACSC</code> as the basis</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/swift-ledger"><code>examples/swift-ledger</code></a></td>
+                <td>A fictional tokenised deposit on a shared ledger. Status <code>PROV</code>, basis <code>OPAT</code>, pointing at <code>SLE-EX-RTGS-001</code> for final settlement. This is not a description of Swift's live service</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/pontes"><code>examples/pontes</code></a></td>
+                <td>Fictional tokenised central bank money. Status <code>PROV</code>, basis <code>RULE</code>, because in the Pontes pilot finality is in T2 or on redemption. Not Pontes traffic</td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/solana-usdc"><code>examples/solana-usdc</code></a></td>
+                <td>A fictional pacs.008 of 100 USDC, and a real public Solana transfer for that amount, observed on 12 Dec 2026. Binding is <code>OFFL</code>. Checked by <code>npm run demo:live</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/usdt-ethereum"><code>examples/usdt-ethereum</code></a></td>
+                <td>A fictional pacs.008 of 50 USDT, and a real public Ethereum transfer, observed on 12 Dec 2026. Checked by <code>npm run demo:live</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/MsingathiM/settlement-leg-evidence/tree/main/examples/usdt-tron"><code>examples/usdt-tron</code></a></td>
+                <td>A fictional pacs.008 of 4703 USDT, and a real public Tron transfer, observed on 12 Dec 2026. Checked by <code>npm run demo:live</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Message versions in the samples (<code>pacs.008.001.08</code>, <code>pacs.009.001.08</code>, <code>pain.001.001.09</code>, <code>pacs.002.001.10</code>, <code>camt.054.001.08</code>) are the versions the parser recognises. They are not a claim that every community has migrated to that version. The samples are not certified against the ISO schemas.</p>
+
+        <h2 id="open-points">8. Open points</h2>
+        <ul>
+          <li>Whether the Registration Authority will accept an individual as submitter. The template describes an organisation, group, initiative or community.</li>
+          <li>A sponsor. The template calls for one, and an unsponsored individual request will carry little weight next to CR 1627.</li>
+          <li>Whether the SEG prefers the supplementary-data track, a component in the message, or a new message.</li>
+          <li>The confirmation policy for <code>PRBL</code> is the asserter's. This profile does not pick a number for the market.</li>
+          <li><code>eventIndex</code> is defined as the position in the transaction's own logs. Ethereum's <code>logIndex</code> is the position in the block. Implementations must not confuse the two.</li>
+          <li>Freedom to operate relative to nupont's patents on generating account statements from a chain. This validator does not generate statements. That is not a legal opinion.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p><a href="index.html">Settlement leg evidence</a> · profile sle/0.1 · draft</p>
+      <p>Author <a href="https://msimajola.com">Msingathi Majola</a></p>
+      <p>Licence <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/LICENSE">Apache-2.0</a>. Copyright 2026 Msingathi Majola.</p>
+      <p>This is not an ISO publication and it is not endorsed by ISO or by Swift. The ISO 20022 change request draft is not submitted.</p>
+      <p><a href="https://github.com/MsingathiM/settlement-leg-evidence">github.com/MsingathiM/settlement-leg-evidence</a> · <a href="https://github.com/MsingathiM/settlement-leg-evidence/blob/main/SPEC.md">SPEC.md</a></p>
+    </div>
+  </footer>
+</body>
+</html>
